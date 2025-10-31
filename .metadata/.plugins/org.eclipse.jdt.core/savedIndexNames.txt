@@ -1,0 +1,10 @@
+INDEX VERSION 1.134+E:\ASM\.metadata\.plugins\org.eclipse.jdt.core
+2597237908.index
+3981679409.index
+2265735315.index
+990455899.index
+1865797976.index
+351419132.index
+3153756880.index
+1912284388.index
+485564156.index

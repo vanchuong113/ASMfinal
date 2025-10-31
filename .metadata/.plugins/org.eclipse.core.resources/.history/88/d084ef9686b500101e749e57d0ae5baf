@@ -1,0 +1,62 @@
+package com.abcnews.dao;
+
+import com.abcnews.entity.User;
+import com.abcnews.utils.DBContext;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+
+public class UserDAO {
+
+    private Connection conn = null;
+    private PreparedStatement ps = null;
+    private ResultSet rs = null;
+
+    /**
+     * Kiểm tra đăng nhập
+     */
+    public User checkLogin(String userId, String password) {
+        String query = "SELECT * FROM USERS WHERE Id = ? AND Password = ?";
+        try {
+            conn = DBContext.getConnection();
+            ps = conn.prepareStatement(query);
+            ps.setString(1, userId);
+            ps.setString(2, password);
+            rs = ps.executeQuery();
+            if (rs.next()) {
+                return new User(
+                        rs.getString("Id"),
+                        rs.getString("Password"),
+                        rs.getString("Fullname"),
+                        rs.getDate("Birthday"),
+                        rs.getBoolean("Gender"),
+                        rs.getString("Mobile"),
+                        rs.getString("Email"),
+                        rs.getBoolean("Role")
+                );
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            closeResources();
+        }
+        return null;
+    }
+
+    // Các phương thức CRUD khác cho User (sẽ làm ở Giai đoạn 4)
+
+    /**
+     * Đóng các tài nguyên
+     */
+    private void closeResources() {
+        try {
+            if (rs != null) rs.close();
+            if (ps != null) ps.close();
+            if (conn != null) conn.close();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+}

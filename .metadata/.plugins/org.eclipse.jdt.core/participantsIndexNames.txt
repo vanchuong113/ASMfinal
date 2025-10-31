@@ -1,0 +1,11 @@
+INDEX VERSION 1.134
+E:\ASM\.metadata\.plugins\org.eclipse.jst.jsp.core\jspsearch\3092429573.index
+\abcnews\src\main\java
+E:\ASM\.metadata\.plugins\org.eclipse.jst.jsp.core\jspsearch\694417814.index
+\abcnews\src\main\java
+E:\ASM\.metadata\.plugins\org.eclipse.jst.jsp.core\jspsearch\1263527372.index
+\abcnews\src\main\java
+E:\ASM\.metadata\.plugins\org.eclipse.jst.jsp.core\jspsearch\338407216.index
+\abcnews\src\main\java
+E:\ASM\.metadata\.plugins\org.eclipse.jst.jsp.core\jspsearch\422663027.index
+\abcnews\src\main\java

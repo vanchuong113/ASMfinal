@@ -1,0 +1,59 @@
+package com.abcnews.controller;
+
+import com.abcnews.dao.CategoryDAO;
+import com.abcnews.dao.NewsDAO;
+import com.abcnews.entity.Category;
+import com.abcnews.entity.News;
+
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import java.io.IOException;
+import java.util.List;
+
+@WebServlet(name = "HomeController", urlPatterns = {"/home", ""}) // "" là trang mặc định
+public class HomeController extends HttpServlet {
+    
+    protected void processRequest(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        response.setContentType("text/html;charset=UTF-8");
+
+        CategoryDAO categoryDAO = new CategoryDAO();
+        NewsDAO newsDAO = new NewsDAO();
+
+        // 1. Lấy tất cả loại tin cho Menu
+        List<Category> listCategories = categoryDAO.getAllCategories();
+        
+        // 2. Lấy 5 tin Hot cho Sidebar
+        List<News> listHotNews = newsDAO.getTop5HotNews();
+        
+        // 3. Lấy 5 tin Mới nhất cho Sidebar
+        List<News> listNewestNews = newsDAO.getTop5NewestNews();
+        
+        // 4. Lấy tin tức cho Trang chủ (Home = 1)
+        List<News> listHomeNews = newsDAO.getHomeNews();
+
+        // 5. Set (Gửi) dữ liệu lên JSP
+        request.setAttribute("listCategories", listCategories);
+        request.setAttribute("listHotNews", listHotNews);
+        request.setAttribute("listNewestNews", listNewestNews);
+        request.setAttribute("listHomeNews", listHomeNews);
+
+        // 6. Chuyển hướng đến trang JSP
+        request.getRequestDispatcher("public/home.jsp").forward(request, response);
+    }
+
+    @Override
+    protected void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        processRequest(request, response);
+    }
+
+    @Override
+    protected void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        processRequest(request, response);
+    }
+}

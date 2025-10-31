@@ -1,0 +1,69 @@
+package com.abcnews.controller;
+
+import com.abcnews.dao.NewsDAO;
+import com.abcnews.entity.News;
+import com.abcnews.entity.User;
+
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
+import java.io.IOException;
+import java.util.List;
+
+@WebServlet(name = "ManageNewsController", urlPatterns = {"/admin/manage-news"})
+public class ManageNewsController extends HttpServlet {
+
+    @Override
+    protected void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        
+        HttpSession session = request.getSession();
+        User user = (User) session.getAttribute("user");
+        
+        NewsDAO newsDAO = new NewsDAO();
+        List<News> listNews;
+
+        // Kiểm tra vai trò
+        if (user.isRole()) {
+            // Admin: Lấy tất cả tin tức
+            listNews = newsDAO.getAllNewsForAdmin();
+            request.setAttribute("pageTitle", "Quản lý Tất cả Tin tức");
+        } else {
+            // Reporter: Chỉ lấy tin của mình
+            listNews = newsDAO.getNewsByAuthor(user.getId());
+            request.setAttribute("pageTitle", "Quản lý Tin tức của bạn");
+        }
+        
+        request.setAttribute("listNews", listNews);
+        request.getRequestDispatcher("/admin/manage_news.jsp").forward(request, response);
+    }
+
+    @Override
+    protected void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        
+        String action = request.getParameter("action");
+        String newsId = request.getParameter("id");
+        NewsDAO newsDAO = new NewsDAO();
+
+        if (action != null && newsId != null) {
+            switch (action) {
+                case "delete":
+                    newsDAO.deleteNews(newsId);
+                    break;
+                case "approve":
+                    newsDAO.updateApprovalStatus(newsId, true);
+                    break;
+                case "unapprove":
+                    newsDAO.updateApprovalStatus(newsId, false);
+                    break;
+            }
+        }
+        
+        // Quay lại trang quản lý
+        response.sendRedirect(request.getContextPath() + "/admin/manage-news");
+    }
+}
